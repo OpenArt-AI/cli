@@ -50,9 +50,15 @@ USAGE
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --version) [ "$#" -ge 2 ] || err "--version needs a value"; VERSION="$2"; shift 2 ;;
+    --version=) err "--version needs a value" ;;
+    --version)
+      case "${2-}" in ''|-*) err "--version needs a value" ;; esac
+      VERSION="$2"; shift 2 ;;
     --version=*) VERSION="${1#*=}"; shift ;;
-    --prefix) [ "$#" -ge 2 ] || err "--prefix needs a value"; PREFIX="$2"; shift 2 ;;
+    --prefix=) err "--prefix needs a value" ;;
+    --prefix)
+      case "${2-}" in ''|-*) err "--prefix needs a value" ;; esac
+      PREFIX="$2"; shift 2 ;;
     --prefix=*) PREFIX="${1#*=}"; shift ;;
     --no-verify) VERIFY="no"; shift ;;
     -h|--help) usage ;;
